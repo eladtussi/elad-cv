@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV Elad Tussi</title>
+<style>
+:root{
+  --bg1:#fb7185;
+  --bg2:#8b5cf6;
+  --bg3:#22d3ee;
+  --surface:#ffffff;
+  --fg:#17202b;
+  --muted:#5b6472;
+  --line:#e7e3fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg1:#9d174d;
+    --bg2:#4c1d95;
+    --bg3:#0e7490;
+    --surface:#1a1d2c;
+    --fg:#eef0f6;
+    --muted:#9ba3b4;
+    --line:#333a52;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+  color:var(--fg);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:32px max(16px, env(safe-area-inset-left,0px)) 32px max(16px, env(safe-area-inset-right,0px));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card{
+  background:var(--surface);
+  border-radius:24px;
+  padding:34px 30px 28px;
+  max-width:360px;
+  width:100%;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  box-shadow:0 20px 50px -20px rgba(76,29,149,0.45);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(90deg, var(--bg1), var(--bg2), var(--bg3));
+}
+h1{
+  font-family:"Space Grotesk","Inter",system-ui,sans-serif;
+  font-size:23px;
+  font-weight:700;
+  margin:4px 0 20px;
+  text-wrap:balance;
+  background:linear-gradient(90deg, var(--bg1), var(--bg2) 60%, var(--bg3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.qr-wrap{
+  background:linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+  border-radius:20px;
+  padding:5px;
+}
+.qr-inner{
+  background:#ffffff;
+  border-radius:16px;
+  padding:14px;
+}
+#qrcode{width:216px;height:216px;line-height:0}
+.qr-cap{color:var(--muted);font-size:13px;margin-top:18px}
+.open-link{
+  margin-top:4px;
+  font-size:13px;
+  color:var(--bg2);
+  text-decoration:none;
+  font-weight:700;
+}
+.spinner{
+  width:28px;height:28px;border-radius:50%;
+  border:3px solid var(--line);border-top-color:var(--bg2);
+  animation:spin 0.8s linear infinite;
+  margin-bottom:6px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+</head>
+<body>
+
+<div class="card" id="qr-view">
+  <h1>CV Elad Tussi</h1>
+  <div class="qr-wrap">
+    <div class="qr-inner">
+      <div id="qrcode"></div>
+    </div>
+  </div>
+  <div class="qr-cap">Scan to open the CV (PDF)</div>
+  <a id="openLink" class="open-link" href="Elad-Tussi-CV.pdf" target="_blank" rel="noopener">Open PDF directly</a>
+</div>
+
+<div class="card" id="open-view" hidden>
+  <div class="spinner"></div>
+  <div class="qr-cap">Opening the CV…</div>
+  <a id="openLink2" class="open-link" href="Elad-Tussi-CV.pdf">Tap here if it doesn't open</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  var PAGE_URL = window.location.origin + window.location.pathname;
+  var pdfUrl = new URL('Elad-Tussi-CV.pdf', PAGE_URL).toString();
+
+  if (window.location.hash === '#open') {
+    document.getElementById('qr-view').hidden = true;
+    document.getElementById('open-view').hidden = false;
+    document.getElementById('openLink2').href = pdfUrl;
+    window.location.replace(pdfUrl);
+  } else {
+    document.getElementById('openLink').href = pdfUrl;
+    var qrContainer = document.getElementById('qrcode');
+    if (qrContainer && window.QRCode) {
+      new QRCode(qrContainer, {
+        text: PAGE_URL + '#open',
+        width: 216,
+        height: 216,
+        colorDark: '#17202b',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
